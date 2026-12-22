@@ -94,7 +94,21 @@ def init_edit_modal(task_id):
                 components=[]
             )
 
-            await livetasks.update_for_guild(int(ctx.guild_id))
+            try:
+                await livetasks.update_for_guild(int(ctx.guild_id))
+            except tferror.livelist.no_channel:
+                await ctx.edit_response(
+                    embed=(
+                        hikari.Embed(
+                            title="Task edited!",
+                            description="Your task was successfully edited."
+                        )
+                        .set_footer(
+                            "We see you don't have a channel set for the live list of tasks! Run '/livelist setchannel' to set one!"
+                        )
+                    ),
+                    components=[]
+                )
 
     return Edit_modal()
 

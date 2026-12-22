@@ -1,5 +1,5 @@
 from library.live_task_channel import livetasks
-from cogs.guild_tasks.group import group
+from cogs.task_incharge.group import group
 from library.storage import dataMan
 from library.perms import perms
 from library import tferror
@@ -19,7 +19,7 @@ plugin = lightbulb.Plugin(__name__)
 @lightbulb.add_checks(
     lightbulb.guild_only
 )
-@lightbulb.command(name='unassign', description="Remove from a task who's been assigned", pass_options=True)
+@lightbulb.command(name='unassign', description="Remove from a task who's been assigned as in-charge", pass_options=True)
 @lightbulb.implements(lightbulb.SlashSubCommand)
 async def assign_cmd(ctx: lightbulb.SlashContext, task_id:int):
     dm = dataMan()
