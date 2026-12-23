@@ -92,7 +92,7 @@ async def cmd(ctx: lightbulb.SlashContext, drafted_user:hikari.Member, task_id):
         await ctx.respond(
             hikari.Embed(
                 title="Uh oh!",
-                description=f"We were unable to inform the {drafted_user.username} that they were assigned to help!"
+                description=f"We were unable to inform {drafted_user.mention} that they were assigned to help!"
             )
         )
 
